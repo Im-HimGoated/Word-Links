@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Links</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="game" aria-labelledby="game-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Word Links</p>
+            <h1 id="game-title">Connect <span id="startWord">APPLE</span> to <span id="endWord">DOG</span></h1>
+          </div>
+          <button id="newGameButton" class="icon-button" type="button" aria-label="Start a new game" title="New game">
+            ↻
+          </button>
+        </header>
+
+        <div class="status" id="status" role="status" aria-live="polite">
+          Place a word that crosses an existing letter.
+        </div>
+
+        <div class="play-area">
+          <div class="board-wrap" aria-label="15 by 15 word board">
+            <div id="board" class="board"></div>
+          </div>
+
+          <aside class="controls" aria-label="Place a word">
+            <form id="placeForm" class="place-form">
+              <label>
+                Word
+                <input id="wordInput" name="word" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="LEARN" />
+              </label>
+
+              <div class="position-grid">
+                <label>
+                  Row
+                  <input id="rowInput" name="row" type="number" min="1" max="15" value="1" />
+                </label>
+                <label>
+                  Column
+                  <input id="colInput" name="col" type="number" min="1" max="15" value="1" />
+                </label>
+              </div>
+
+              <fieldset class="direction-group">
+                <legend>Direction</legend>
+                <label>
+                  <input type="radio" name="direction" value="across" checked />
+                  Across
+                </label>
+                <label>
+                  <input type="radio" name="direction" value="down" />
+                  Down
+                </label>
+              </fieldset>
+
+              <button class="primary" type="submit">Place word</button>
+            </form>
+
+            <div class="used">
+              <h2>Used Words</h2>
+              <ul id="usedWords"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
